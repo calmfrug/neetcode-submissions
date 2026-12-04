@@ -1,0 +1,15 @@
+class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) {
+        unordered_map<int, int> count;
+
+        for (int i = 0; i < nums.size(); i++) {
+            int diff = target - nums[i];
+            if (count.contains(diff)) {
+                return {count[diff], i};
+            } else {
+                count.insert({nums[i], i});
+            }
+        }
+    }
+};
